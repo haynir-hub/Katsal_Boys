@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="he">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>בונה חמישיות לליגה</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>בונה חמישיות למשחק ליגה</h1>
+      <p>בחר סגל, שבץ חמישיות וחזה את מצב החוקיות בזמן אמת.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel squad-panel">
+        <div class="panel-header">
+          <h2>בחירת סגל למשחק</h2>
+          <button id="reset-team-btn" class="ghost-button" type="button">
+            התחל קבוצה חדשה
+          </button>
+        </div>
+
+        <form id="add-player-form" class="player-form">
+          <div class="form-row">
+            <label>
+              שם שחקן
+              <input
+                id="player-name-input"
+                name="player-name"
+                type="text"
+                required
+                maxlength="30"
+              />
+            </label>
+            <label>
+              מספר
+              <input
+                id="player-number-input"
+                name="player-number"
+                type="text"
+                inputmode="numeric"
+                maxlength="3"
+              />
+            </label>
+            <label>
+              מדד איכות
+              <input
+                id="player-rating-input"
+                name="player-rating"
+                type="number"
+                min="1"
+                max="10"
+                value="6"
+                required
+              />
+            </label>
+            <button type="submit" class="primary-button">הוסף לסגל</button>
+          </div>
+        </form>
+
+        <div class="squad-size">
+          <span>כמה שחקנים ישתתפו היום:</span>
+          <input id="squad-size-input" type="number" min="5" max="15" />
+        </div>
+        <p id="squad-size-warning" class="warning hidden">
+          מספר השחקנים המסומנים אינו תואם את המספר שנבחר.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>בסגל</th>
+                <th>שם</th>
+                <th>מספר</th>
+                <th>ציון איכות</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="players-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel lineups-panel">
+        <div class="panel-header lineup-header">
+          <h2>חמישיות</h2>
+          <div class="lineup-actions">
+            <button id="auto-arrange-btn" class="primary-button" type="button">
+              סידור אוטומטי
+            </button>
+            <button id="clear-lineups-btn" class="ghost-button" type="button">
+              ניקוי חמישיות
+            </button>
+          </div>
+        </div>
+        <div id="lineups-container" class="lineups-grid"></div>
+      </section>
+
+      <aside class="panel summary-panel">
+        <h2>סיכום שחקנים</h2>
+        <ul id="summary-list" class="summary-list"></ul>
+      </aside>
+    </main>
+
+    <footer class="status-bar" id="status-bar"></footer>
+
+    <template id="lineup-card-template">
+      <div class="lineup-card">
+        <h3 class="lineup-title"></h3>
+        <div class="lineup-selects"></div>
+        <div class="lineup-rating">מדד איכות: <span class="rating-value">0</span></div>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
